@@ -14,7 +14,9 @@ namespace CustomerSupport.Application.DependencyInjection
     {
         public static IServiceCollection AddApplicationServices(this IServiceCollection services)
         {
-            services.AddAutoMapper(typeof(MappingProfile).Assembly);
+            services.AddAutoMapper(cgf => {
+                cgf.AddProfile(new MappingProfile());
+            });
             services.AddScoped<ITicketService, TicketService>();
             return services;
         }

@@ -12,5 +12,7 @@ namespace CustomerSupport.Application.Interfaces
         Task<TicketDto> CreateAsync(CreateTicketDto dto, string createdById);
         Task<IEnumerable<TicketDto>> GetAllAsync();
         Task<TicketDto?> GetByIdAsync(int id);
+        Task CreateTicketAsync(string title, string? description, string? createdById = null);
+
     }
 }

@@ -1,6 +1,9 @@
 
 using System;
+using CustomerSupport.Application.DependencyInjection;
+using CustomerSupport.Infrastructure.DependencyInjection;
 using CustommerSupportData.Context;
+using CustommerSupportData.DependencyInjection;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.OpenApi.Models;
 
@@ -16,7 +19,11 @@ namespace CustommerSupportAPi
 
             builder.Services.AddControllers();
             // Learn more about configuring OpenAPI at https://aka.ms/aspnet/openapi
-            builder.Services.AddOpenApi();
+           // builder.Services.AddOpenApi();
+
+            builder.Services.AddEndpointsApiExplorer();
+            builder.Services.AddSwaggerGen();
+
 
             // DB (MySQL - Pomelo)
             builder.Services.AddDbContext<AppDbContext>(options =>
