@@ -6,7 +6,7 @@ using System.Threading.Tasks;
 
 namespace CustomerSupport.Domain.Entities
 {
-    public class Attachment : BaseEntity
+    public class Attachments : BaseEntity
     {
         public string FileName { get; set; } = null!;
         public string Url { get; set; } = null!;

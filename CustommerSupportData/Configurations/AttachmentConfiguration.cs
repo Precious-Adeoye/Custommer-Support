@@ -10,9 +10,9 @@ using Microsoft.EntityFrameworkCore.Metadata.Builders;
 
 namespace CustommerSupportData.Configurations
 {
-    public class AttachmentConfiguration : IEntityTypeConfiguration<Attachment>
+    public class AttachmentConfiguration : IEntityTypeConfiguration<Attachments>
     {
-        public void Configure(EntityTypeBuilder<Attachment> builder)
+        public void Configure(EntityTypeBuilder<Attachments> builder)
         {
             builder.ToTable("Attachments");
             builder.HasKey(a => a.Id);

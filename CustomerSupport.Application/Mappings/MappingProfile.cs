@@ -13,8 +13,8 @@ namespace CustomerSupport.Application.Mappings
     {
         public MappingProfile()
         {
-            CreateMap<CreateTicketDto, Ticket>();
-            CreateMap<Ticket, TicketDto>();
+            CreateMap<CreateTicketDto, Ticket>().ReverseMap();
+            CreateMap<Ticket, TicketDto>().ReverseMap();
         }
     }
 }

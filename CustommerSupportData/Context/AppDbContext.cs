@@ -15,7 +15,7 @@ namespace CustommerSupportData.Context
 
         public DbSet<Ticket> Tickets { get; set; } = default!;
         public DbSet<Message> Messages { get; set; } = default!;
-        public DbSet<Attachment> Attachments { get; set; } = default!;
+        public DbSet<Attachments> Attachments { get; set; } = default!;
 
         protected override void OnModelCreating(ModelBuilder builder)
         {

@@ -7,7 +7,9 @@ using AutoMapper;
 using CustomerSupport.Application.DTOs;
 using CustomerSupport.Application.Interfaces;
 using CustomerSupport.Domain.Entities;
+using CustomerSupport.Domain.Enums;
 using CustommerSupportData;
+using CustommerSupportData.Context;
 using CustommerSupportData.Repositories.Interfaces;
 
 namespace CustomerSupport.Application.Services
@@ -17,12 +19,14 @@ namespace CustomerSupport.Application.Services
         private readonly IUnitOfWork _uow;
         private readonly ITicketRepository _ticketRepo;
         private readonly IMapper _mapper;
+        private readonly AppDbContext _context;
 
-        public TicketService(IUnitOfWork uow, ITicketRepository ticketRepo, IMapper mapper)
+        public TicketService(IUnitOfWork uow, ITicketRepository ticketRepo, IMapper mapper, AppDbContext context)
         {
             _uow = uow;
             _ticketRepo = ticketRepo;
             _mapper = mapper;
+            _context = context;
         }
 
         public async Task<TicketDto> CreateAsync(CreateTicketDto dto, string createdById)
@@ -52,6 +56,21 @@ namespace CustomerSupport.Application.Services
         {
             var ticket = await _ticketRepo.GetByIdAsync(id);
             return ticket == null ? null : _mapper.Map<TicketDto>(ticket);
+        }
+
+        public async Task CreateTicketAsync(string title, string? description, string? createdById = null)
+        {
+            var ticket = new Ticket
+            {
+                Title = title,
+                Description = description,
+                CreatedById = createdById,
+                Status = TicketStatus.Open,
+                CreatedAt = DateTime.UtcNow
+            };
+
+            _context.Tickets.Add(ticket);
+            await _context.SaveChangesAsync();
         }
     }
 }
